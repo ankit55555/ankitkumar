@@ -12,24 +12,31 @@ const bentoItems = [
     size: "col-span-1",
   },
   {
+    title: "20+ Projects",
+    subtitle: "eCommerce stores shipped across India, Europe & worldwide",
+    emoji: "🚀",
+    color: "bg-coral/15",
+    size: "col-span-2 sm:col-span-1",
+  },
+  {
+    title: "Global Reach",
+    subtitle: "Clients across India 🇮🇳, Europe 🇪🇺 & worldwide 🌍",
+    emoji: "🌐",
+    color: "bg-yellow/15",
+    size: "col-span-2",
+  },
+  {
     title: "Shopify Plus",
     subtitle: "My happy place — themes, checkout, functions, the works",
     emoji: "🛍️",
     color: "bg-violet/15",
-    size: "col-span-2 sm:col-span-1",
+    size: "col-span-1",
   },
   {
-    title: "Clean Code Lover",
-    subtitle: "If it's not readable, it's not done",
-    emoji: "✨",
-    color: "bg-cyan/15",
-    size: "col-span-2",
-  },
-  {
-    title: "React + Next.js",
-    subtitle: "For when Liquid isn't enough",
+    title: "Full Stack",
+    subtitle: "Offline → fully online. React, Next.js, Node & more",
     emoji: "⚛️",
-    color: "bg-coral/15",
+    color: "bg-cyan/15",
     size: "col-span-1",
   },
   {
@@ -37,13 +44,6 @@ const bentoItems = [
     subtitle: "I optimize until Lighthouse cries happy tears",
     emoji: "🏎️",
     color: "bg-pink/15",
-    size: "col-span-1",
-  },
-  {
-    title: "Global Brands",
-    subtitle: "Jack & Jones, Vero Moda, Swiggy, and more",
-    emoji: "🌍",
-    color: "bg-yellow/15",
     size: "col-span-1",
   },
   {
@@ -105,8 +105,9 @@ export default function About() {
             <span className="inline-block animate-float-slow">☕</span>
           </h2>
           <p className="text-lg text-text-muted mt-6 max-w-2xl leading-relaxed">
-            For the past 3.9+ years, I&apos;ve been obsessing over pixels, page speed, and conversion rates.
-            I love the chaos of tight deadlines and the joy of shipping something beautiful.
+            For the past 3.9+ years, I&apos;ve shipped <span className="font-bold text-text">20+ eCommerce stores</span> for
+            clients across <span className="font-bold text-text">India, Europe, and beyond</span> — from taking offline businesses fully
+            online to scaling Shopify Plus brands globally. I obsess over pixels, page speed, and conversion rates.
           </p>
         </motion.div>
 

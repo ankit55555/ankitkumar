@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 const marqueeItems = [
   "Shopify", "React", "Next.js", "Liquid", "JavaScript", "Tailwind",
   "HTML5", "CSS3", "Git", "Figma", "SEO", "Performance",
-  "Shopify Plus", "Node.js", "TypeScript", "REST APIs",
+  "Shopify Plus", "Node.js", "TypeScript", "REST APIs", "Cursor AI", "Claude AI",
 ];
 
 const draggableSkills = [
@@ -26,7 +26,8 @@ const draggableSkills = [
   { label: "Theme Dev", color: "bg-violet/20 border-violet/40", emoji: "🧩" },
   { label: "Store Migration", color: "bg-yellow/20 border-yellow/40", emoji: "🔄" },
   { label: "App Integrations", color: "bg-cyan/20 border-cyan/40", emoji: "🔌" },
-  { label: "AI Tools", color: "bg-pink/20 border-pink/40", emoji: "🤖" },
+  { label: "Cursor AI", color: "bg-pink/20 border-pink/40", emoji: "🖱️" },
+  { label: "Claude AI", color: "bg-violet/20 border-violet/40", emoji: "🤖" },
   { label: "Automation", color: "bg-lime/20 border-lime/40", emoji: "⚙️" },
 ];
 
@@ -102,6 +103,47 @@ export default function TechStack() {
             </Reorder.Item>
           ))}
         </Reorder.Group>
+
+        {/* AI Workflow card */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.6, type: "spring" }}
+          className="mt-8 brutal-card p-6 bg-linear-to-r from-violet/10 to-pink/10 border-2 border-[#1a1a1a]"
+        >
+          <div className="flex items-start gap-4">
+            <span className="text-4xl shrink-0">🧠</span>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap mb-2">
+                <h3 className="font-bold text-text text-lg">AI-Powered Workflow</h3>
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-violet/20 text-violet border-2 border-violet/40">
+                  Daily Driver
+                </span>
+              </div>
+              <p className="text-sm text-text-muted leading-relaxed mb-4">
+                I fully integrate AI into my development routine — from planning & architecture to code generation & review.
+                This lets me ship faster, think at a higher level, and focus on what actually matters.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {[
+                  { emoji: "🖱️", name: "Cursor AI", desc: "Code generation & refactoring" },
+                  { emoji: "🤖", name: "Claude AI", desc: "Planning, architecture & review" },
+                ].map((tool) => (
+                  <div
+                    key={tool.name}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/60 border-2 border-[#1a1a1a] text-sm"
+                  >
+                    <span className="text-lg">{tool.emoji}</span>
+                    <div>
+                      <p className="font-bold text-text text-xs">{tool.name}</p>
+                      <p className="text-text-muted text-xs">{tool.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
 import TiltCard from "./TiltCard";
 
 const projects = [
@@ -16,44 +16,14 @@ const projects = [
     num: "01",
   },
   {
-    title: "Jeune Premier",
-    subtitle: "Premium Belgian Brand",
-    url: "https://www.jeunepremier.com/",
-    tags: ["Shopify Plus", "Premium UI", "Liquid"],
-    color: "bg-violet",
-    emoji: "🎒",
-    description: "Premium school bags & backpacks store combining first-class design with high quality.",
-    num: "02",
-  },
-  {
-    title: "David Gotlib",
-    subtitle: "Luxury Cufflinks",
-    url: "https://www.davidgotlib.com/",
-    tags: ["Custom Theme", "Luxury E-com", "Performance"],
+    title: "Paragon Footwear",
+    subtitle: "Footwear Retail — India",
+    url: "https://paragonfootwear.com/",
+    tags: ["Custom Theme", "Performance", "Mobile-First"],
     color: "bg-coral",
-    emoji: "💎",
-    description: "Premium Belgian cufflinks store with elegant design and performance optimization.",
-    num: "03",
-  },
-  {
-    title: "Vero Moda",
-    subtitle: "Fashion Retail — India",
-    url: "https://www.veromoda.in/",
-    tags: ["Collection Filters", "Accessibility", "Performance"],
-    color: "bg-cyan",
-    emoji: "👗",
-    description: "Modern womenswear storefront with refined UI, advanced filters, and fast checkout.",
-    num: "04",
-  },
-  {
-    title: "Swiggy Store",
-    subtitle: "Fleet & Merchandise",
-    url: "https://de-merch-store-swiggy.myshopify.com/",
-    tags: ["B2B", "Custom Integrations", "Fleet Ordering"],
-    color: "bg-pink",
-    emoji: "🍕",
-    description: "Fleet ordering and merchandise store with streamlined ordering and custom integrations.",
-    num: "05",
+    emoji: "👟",
+    description: "One of India's largest footwear brands — Shopify storefront with lazy-loading optimisations, predictive search, and a fast mobile-first experience.",
+    num: "02",
   },
   {
     title: "ONLY India",
@@ -63,13 +33,89 @@ const projects = [
     color: "bg-yellow",
     emoji: "🛒",
     description: "High-traffic fashion storefront for the Indian market with optimized collection pages.",
+    num: "03",
+  },
+  {
+    title: "Union Home Furniture",
+    subtitle: "Sustainable Furniture — USA",
+    url: "https://unionhomefurniture.com/",
+    tags: ["B2B Trade", "Shopify Plus", "Sustainability"],
+    color: "bg-lime",
+    emoji: "🛋️",
+    description: "Sustainably crafted, organically inspired furniture brand with a dedicated B2B trade program and multi-showroom presence across the USA.",
+    num: "04",
+  },
+  {
+    title: "Taruni",
+    subtitle: "Ethnic Fashion — India",
+    url: "https://taruni.in/",
+    tags: ["Custom Theme", "Ethnic Fashion", "SEO"],
+    color: "bg-yellow",
+    emoji: "🥻",
+    description: "Traditional & ethnic dresses for women and kids across India — clean storefront with schema SEO and a smooth cart experience.",
+    num: "05",
+  },
+  {
+    title: "Swiggy Store",
+    subtitle: "Fleet & Merchandise",
+    url: "https://de-merch-store-swiggy.myshopify.com/",
+    tags: ["B2B", "Custom Integrations", "Fleet Ordering"],
+    color: "bg-coral",
+    emoji: "🍕",
+    description: "Fleet ordering and merchandise store with streamlined ordering and custom integrations.",
     num: "06",
   },
+  {
+    title: "Jeune Premier",
+    subtitle: "Premium Brand — Belgium",
+    url: "https://www.jeunepremier.com/",
+    tags: ["Shopify Plus", "Premium UI", "Liquid"],
+    color: "bg-violet",
+    emoji: "🎒",
+    description: "Premium school bags & backpacks store combining first-class design with high quality.",
+    num: "07",
+  },
+  {
+    title: "Vero Moda",
+    subtitle: "Fashion Retail — India",
+    url: "https://www.veromoda.in/",
+    tags: ["Collection Filters", "Accessibility", "Performance"],
+    color: "bg-cyan",
+    emoji: "👗",
+    description: "Modern womenswear storefront with refined UI, advanced filters, and fast checkout.",
+    num: "08",
+  },
+  {
+    title: "David Gotlib",
+    subtitle: "Luxury Cufflinks — Belgium",
+    url: "https://www.davidgotlib.com/",
+    tags: ["Custom Theme", "Luxury E-com", "Performance"],
+    color: "bg-pink",
+    emoji: "💎",
+    description: "Premium Belgian cufflinks store with elegant design and performance optimization.",
+    num: "09",
+  },
+  {
+    title: "Selected India",
+    subtitle: "Curated Fashion — India",
+    url: "https://selectedindia.in/",
+    tags: ["Custom Theme", "Shopify", "Fashion"],
+    color: "bg-violet",
+    emoji: "🧥",
+    description: "Curated fashion storefront for the Indian market with a clean, modern shopping experience.",
+    num: "10",
+  },
 ];
+
+const INITIAL_COUNT = 6;
 
 export default function Work() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [showAll, setShowAll] = useState(false);
+
+  const visible = showAll ? projects : projects.slice(0, INITIAL_COUNT);
+  const hidden = projects.length - INITIAL_COUNT;
 
   return (
     <section id="work" className="relative py-24 sm:py-32 px-6 stripe-pattern" ref={ref}>
@@ -90,7 +136,7 @@ export default function Work() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-5">
-          {projects.map((project, i) => (
+          {visible.map((project, i) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 40, rotate: i % 2 === 0 ? -1 : 1 }}
@@ -147,6 +193,50 @@ export default function Work() {
             </motion.div>
           ))}
         </div>
+
+        {/* Show more / less toggle */}
+        <AnimatePresence>
+          {!showAll && hidden > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ delay: 0.4 }}
+              className="mt-10 flex flex-col items-center gap-3"
+            >
+              <p className="text-sm text-text-muted font-mono">
+                + {hidden} more projects
+              </p>
+              <motion.button
+                onClick={() => setShowAll(true)}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.97 }}
+                className="brutal-card px-8 py-4 font-bold text-[#1a1a1a] bg-white rounded-xl flex items-center gap-2"
+                data-hover
+              >
+                See All Projects <span className="text-lg">↓</span>
+              </motion.button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {showAll && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="mt-10 flex justify-center"
+          >
+            <motion.button
+              onClick={() => setShowAll(false)}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="brutal-card px-8 py-4 font-bold text-[#1a1a1a] bg-white rounded-xl flex items-center gap-2"
+              data-hover
+            >
+              Show Less <span className="text-lg">↑</span>
+            </motion.button>
+          </motion.div>
+        )}
       </div>
     </section>
   );

@@ -5,9 +5,11 @@ import { motion } from "framer-motion";
 import MagneticButton from "./MagneticButton";
 
 const roles = [
-  "Front-End Developer",
+  "Full Stack Developer",
   "Shopify Plus Expert",
-  "eCommerce Builder",
+  "Offline → Online Builder",
+  "eCommerce Architect",
+  "React & Next.js Dev",
   "UI Perfectionist",
 ];
 
@@ -16,8 +18,10 @@ const floatingEmojis = [
   { emoji: "⚡", x: "85%", y: "15%", delay: 0.5, size: "text-4xl" },
   { emoji: "🎨", x: "75%", y: "70%", delay: 1, size: "text-3xl" },
   { emoji: "🚀", x: "12%", y: "75%", delay: 1.5, size: "text-2xl" },
-  { emoji: "✨", x: "90%", y: "50%", delay: 0.3, size: "text-2xl" },
+  { emoji: "🌐", x: "90%", y: "50%", delay: 0.3, size: "text-2xl" },
   { emoji: "💻", x: "5%", y: "45%", delay: 0.8, size: "text-3xl" },
+  { emoji: "🔧", x: "80%", y: "35%", delay: 1.2, size: "text-2xl" },
+  { emoji: "📦", x: "18%", y: "55%", delay: 0.6, size: "text-2xl" },
 ];
 
 function useTypewriter(words: string[], speed = 80, deleteSpeed = 40, pause = 2200) {
@@ -134,12 +138,40 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1 }}
-          className="text-lg sm:text-xl text-text-muted max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-lg sm:text-xl text-text-muted max-w-2xl mx-auto mb-6 leading-relaxed"
         >
-          I build Shopify stores that load <span className="font-bold text-text">blazing fast</span>,
-          look <span className="font-bold text-text">pixel-perfect</span>,
-          and convert like <span className="font-bold text-text">crazy</span>.
+          I take businesses from <span className="font-bold text-text">offline → fully online</span> —
+          custom Shopify stores, full-stack web apps, and everything in between.
+          Fast. Beautiful. <span className="font-bold text-text">Revenue-ready.</span>
         </motion.p>
+
+        {/* Capability pills */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.1 }}
+          className="flex flex-wrap items-center justify-center gap-2 mb-10"
+        >
+          {[
+            { label: "Shopify Plus", color: "bg-lime/20 text-[#1a1a1a] border-lime" },
+            { label: "Full Stack", color: "bg-violet/20 text-violet border-violet/40" },
+            { label: "React & Next.js", color: "bg-cyan/20 text-[#1a1a1a] border-cyan/40" },
+            { label: "Offline → Online", color: "bg-coral/20 text-[#1a1a1a] border-coral/40" },
+            { label: "eCommerce", color: "bg-pink/20 text-[#1a1a1a] border-pink/40" },
+          ].map((pill, i) => (
+            <motion.span
+              key={pill.label}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 1.15 + i * 0.07, type: "spring", stiffness: 300 }}
+              whileHover={{ scale: 1.08, rotate: 2 }}
+              whileTap={{ scale: 0.95 }}
+              className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border-2 cursor-default select-none ${pill.color}`}
+            >
+              {pill.label}
+            </motion.span>
+          ))}
+        </motion.div>
 
         {/* CTAs */}
         <motion.div
@@ -164,6 +196,31 @@ export default function Hero() {
           </MagneticButton>
         </motion.div>
 
+        {/* Stats strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.5 }}
+          className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:gap-10"
+        >
+          {[
+            { value: "20+", label: "Projects Shipped" },
+            { value: "3.9+", label: "Years Experience" },
+            { value: "🌍", label: "India · Europe · Global" },
+          ].map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 1.6 + i * 0.1, type: "spring", stiffness: 200 }}
+              className="text-center"
+            >
+              <p className="text-3xl sm:text-4xl font-bold text-text">{stat.value}</p>
+              <p className="text-xs sm:text-sm text-text-muted font-mono mt-1">{stat.label}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+
         {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -171,14 +228,16 @@ export default function Hero() {
           transition={{ delay: 2 }}
           className="mt-20"
         >
-          <motion.div
+          <motion.a
+            href="#about"
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-flex flex-col items-center gap-2 text-text-muted text-sm font-mono"
+            className="inline-flex flex-col items-center gap-2 text-text-muted text-sm font-mono hover:text-text transition-colors cursor-pointer"
+            data-hover
           >
             <span>scroll down</span>
             <span className="text-lg">↓</span>
-          </motion.div>
+          </motion.a>
         </motion.div>
       </div>
     </section>

@@ -44,7 +44,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText("hello@ankitchaudhary.dev");
+    navigator.clipboard.writeText("ankitchaudhary272001@gmail.com");
     setCopied(true);
     setConfetti(true);
     setTimeout(() => {
@@ -95,7 +95,7 @@ export default function Contact() {
         >
           <MagneticButton
             as="a"
-            href="mailto:hello@ankitchaudhary.dev"
+            href="mailto:ankitchaudhary272001@gmail.com"
             className="brutal-card px-8 py-4 font-bold text-[#1a1a1a] bg-lime rounded-xl text-lg"
             strength={0.2}
           >
@@ -109,6 +109,17 @@ export default function Contact() {
             strength={0.2}
           >
             {copied ? "Copied! 🎉" : "Copy Email 📋"}
+          </MagneticButton>
+
+          <MagneticButton
+            as="a"
+            href="https://wa.me/918805037422"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="brutal-card px-8 py-4 font-bold text-[#1a1a1a] bg-[#25D366] rounded-xl text-lg"
+            strength={0.2}
+          >
+            WhatsApp 💬
           </MagneticButton>
         </motion.div>
 

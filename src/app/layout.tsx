@@ -15,19 +15,22 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ankit Chaudhary — Front-End Developer & Shopify Wizard",
+  title: "Ankit Chaudhary — Full Stack Developer & Shopify Plus Expert",
   description:
-    "I build Shopify stores that load fast, look great, and sell like crazy. Let's make something awesome.",
+    "Full Stack Developer with 3.9+ years & 20+ eCommerce projects across India, Europe & worldwide. I take businesses from offline to fully online — Shopify Plus, React, Next.js.",
   keywords: [
-    "Front-End Developer",
+    "Full Stack Developer",
     "Shopify Plus",
     "eCommerce",
     "React",
     "Next.js",
+    "Offline to Online",
+    "India",
+    "Europe",
   ],
   openGraph: {
-    title: "Ankit Chaudhary — Front-End Dev & Shopify Wizard",
-    description: "I build Shopify stores that load fast, look great, and sell like crazy.",
+    title: "Ankit Chaudhary — Full Stack Developer & Shopify Plus Expert",
+    description: "20+ eCommerce projects across India, Europe & worldwide. Offline → fully online.",
     type: "website",
   },
 };
@@ -41,6 +44,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-screen">{children}</body>
     </html>
