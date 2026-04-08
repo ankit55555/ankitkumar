@@ -1,0 +1,121 @@
+"use client";
+
+import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
+
+const bentoItems = [
+  {
+    title: "3.9+ yrs",
+    subtitle: "of building cool stuff",
+    emoji: "⏳",
+    color: "bg-lime/15",
+    size: "col-span-1",
+  },
+  {
+    title: "Shopify Plus",
+    subtitle: "My happy place — themes, checkout, functions, the works",
+    emoji: "🛍️",
+    color: "bg-violet/15",
+    size: "col-span-2 sm:col-span-1",
+  },
+  {
+    title: "Clean Code Lover",
+    subtitle: "If it's not readable, it's not done",
+    emoji: "✨",
+    color: "bg-cyan/15",
+    size: "col-span-2",
+  },
+  {
+    title: "React + Next.js",
+    subtitle: "For when Liquid isn't enough",
+    emoji: "⚛️",
+    color: "bg-coral/15",
+    size: "col-span-1",
+  },
+  {
+    title: "Performance Nerd",
+    subtitle: "I optimize until Lighthouse cries happy tears",
+    emoji: "🏎️",
+    color: "bg-pink/15",
+    size: "col-span-1",
+  },
+  {
+    title: "Global Brands",
+    subtitle: "Jack & Jones, Vero Moda, Swiggy, and more",
+    emoji: "🌍",
+    color: "bg-yellow/15",
+    size: "col-span-1",
+  },
+  {
+    title: "SEO Whisperer",
+    subtitle: "Structured data, Core Web Vitals, ranking magic",
+    emoji: "📈",
+    color: "bg-lime/15",
+    size: "col-span-2 sm:col-span-1",
+  },
+];
+
+function BentoCard({ item, index, isInView }: { item: typeof bentoItems[0]; index: number; isInView: boolean }) {
+  const [wiggle, setWiggle] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30, scale: 0.9 }}
+      animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+      transition={{
+        delay: 0.1 * index,
+        type: "spring",
+        stiffness: 200,
+        damping: 20,
+      }}
+      onClick={() => {
+        setWiggle(true);
+        setTimeout(() => setWiggle(false), 500);
+      }}
+      className={`${item.size} ${item.color} rounded-2xl border-2 border-[#1a1a1a] p-5 sm:p-6 transition-all duration-300 hover:shadow-[6px_6px_0_#1a1a1a] hover:-translate-x-1 hover:-translate-y-1 active:shadow-[2px_2px_0_#1a1a1a] active:translate-x-0 active:translate-y-0 select-none ${
+        wiggle ? "animate-wiggle" : ""
+      }`}
+      data-hover
+    >
+      <span className="text-3xl sm:text-4xl block mb-3">{item.emoji}</span>
+      <h3 className="text-lg sm:text-xl font-bold text-text">{item.title}</h3>
+      <p className="text-sm text-text-muted mt-1 leading-relaxed">{item.subtitle}</p>
+    </motion.div>
+  );
+}
+
+export default function About() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+
+  return (
+    <section id="about" className="relative py-24 sm:py-32 px-6" ref={ref}>
+      <div className="max-w-5xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <span className="sticker bg-violet/20 text-violet mb-4 inline-block">About Me</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mt-4">
+            I turn coffee into
+            <br />
+            <span className="text-gradient-coral">Shopify stores</span>{" "}
+            <span className="inline-block animate-float-slow">☕</span>
+          </h2>
+          <p className="text-lg text-text-muted mt-6 max-w-2xl leading-relaxed">
+            For the past 3.9+ years, I&apos;ve been obsessing over pixels, page speed, and conversion rates.
+            I love the chaos of tight deadlines and the joy of shipping something beautiful.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+          {bentoItems.map((item, i) => (
+            <BentoCard key={item.title} item={item} index={i} isInView={isInView} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
