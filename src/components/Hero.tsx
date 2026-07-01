@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import MagneticButton from "./MagneticButton";
+import { getExperienceYearsLabel } from "@/lib/experience";
 
 const roles = [
   "Full Stack Developer",
@@ -12,6 +13,8 @@ const roles = [
   "React & Next.js Dev",
   "UI Perfectionist",
 ];
+
+const RESUME_URL = "https://drive.google.com/file/d/1q9N3qYrxZyAMsMyDJoCfKkoynBUP9SNa/view?usp=sharing";
 
 const floatingEmojis = [
   { emoji: "🛒", x: "8%", y: "20%", delay: 0, size: "text-3xl" },
@@ -54,8 +57,13 @@ function useTypewriter(words: string[], speed = 80, deleteSpeed = 40, pause = 22
 export default function Hero() {
   const typed = useTypewriter(roles);
   const [mounted, setMounted] = useState(false);
+  const [yearsExperience, setYearsExperience] = useState("0.0+");
 
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    setYearsExperience(getExperienceYearsLabel());
+  }, []);
 
   return (
     <section id="top" className="relative min-h-screen flex items-center justify-center overflow-hidden dot-pattern">
@@ -194,6 +202,15 @@ export default function Hero() {
           >
             Let&apos;s Chat 💬
           </MagneticButton>
+          <MagneticButton
+            as="a"
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="brutal-card px-8 py-4 font-bold text-[#1a1a1a] bg-cyan/30 rounded-xl"
+          >
+            View Resume 📄
+          </MagneticButton>
         </motion.div>
 
         {/* Stats strip */}
@@ -205,7 +222,7 @@ export default function Hero() {
         >
           {[
             { value: "20+", label: "Projects Shipped" },
-            { value: "3.9+", label: "Years Experience" },
+            { value: yearsExperience, label: "Years Experience" },
             { value: "🌍", label: "India · Europe · Global" },
           ].map((stat, i) => (
             <motion.div

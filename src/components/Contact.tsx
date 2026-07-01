@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MagneticButton from "./MagneticButton";
+import { getExperienceYearsLabel } from "@/lib/experience";
 
 function ConfettiPop() {
   const particles = Array.from({ length: 20 }, (_, i) => ({
@@ -42,6 +43,11 @@ export default function Contact() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [confetti, setConfetti] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [yearsExperience, setYearsExperience] = useState("0.0+");
+
+  useEffect(() => {
+    setYearsExperience(getExperienceYearsLabel());
+  }, []);
 
   const handleCopy = () => {
     navigator.clipboard.writeText("ankitchaudhary272001@gmail.com");
@@ -131,7 +137,7 @@ export default function Contact() {
         >
           {[
             { label: "Mumbai, India", emoji: "📍", sub: "Open to Remote" },
-            { label: "3.9+ Years", emoji: "⏰", sub: "Building things" },
+            { label: `${yearsExperience} Years`, emoji: "⏰", sub: "Building things" },
             { label: "IST Zone", emoji: "🌏", sub: "UTC +5:30" },
           ].map((item) => (
             <div key={item.label} className="text-center">

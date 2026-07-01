@@ -1,11 +1,12 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { getExperienceYearsLabel } from "@/lib/experience";
 
-const bentoItems = [
+const bentoItems = (yearsExperience: string) => [
   {
-    title: "3.9+ yrs",
+    title: `${yearsExperience} yrs`,
     subtitle: "of building cool stuff",
     emoji: "⏳",
     color: "bg-lime/15",
@@ -87,6 +88,11 @@ function BentoCard({ item, index, isInView }: { item: typeof bentoItems[0]; inde
 export default function About() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [yearsExperience, setYearsExperience] = useState("0.0+");
+
+  useEffect(() => {
+    setYearsExperience(getExperienceYearsLabel());
+  }, []);
 
   return (
     <section id="about" className="relative py-24 sm:py-32 px-6" ref={ref}>
@@ -105,14 +111,14 @@ export default function About() {
             <span className="inline-block animate-float-slow">☕</span>
           </h2>
           <p className="text-lg text-text-muted mt-6 max-w-2xl leading-relaxed">
-            For the past 3.9+ years, I&apos;ve shipped <span className="font-bold text-text">20+ eCommerce stores</span> for
+            For the past {yearsExperience} years, I&apos;ve shipped <span className="font-bold text-text">20+ eCommerce stores</span> for
             clients across <span className="font-bold text-text">India, Europe, and beyond</span> — from taking offline businesses fully
             online to scaling Shopify Plus brands globally. I obsess over pixels, page speed, and conversion rates.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-          {bentoItems.map((item, i) => (
+          {bentoItems(yearsExperience).map((item, i) => (
             <BentoCard key={item.title} item={item} index={i} isInView={isInView} />
           ))}
         </div>

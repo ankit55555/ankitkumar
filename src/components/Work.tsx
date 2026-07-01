@@ -4,7 +4,19 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import TiltCard from "./TiltCard";
 
-const projects = [
+type Project = {
+  title: string;
+  subtitle: string;
+  url: string;
+  repoUrl?: string;
+  tags: string[];
+  color: string;
+  emoji: string;
+  description: string;
+  num: string;
+};
+
+const projects: Project[] = [
   {
     title: "Jack & Jones",
     subtitle: "Fashion Retail — India",
@@ -16,34 +28,14 @@ const projects = [
     num: "01",
   },
   {
-    title: "Paragon Footwear",
-    subtitle: "Footwear Retail — India",
-    url: "https://paragonfootwear.com/",
-    tags: ["Custom Theme", "Performance", "Mobile-First"],
-    color: "bg-coral",
-    emoji: "👟",
-    description: "One of India's largest footwear brands — Shopify storefront with lazy-loading optimisations, predictive search, and a fast mobile-first experience.",
+    title: "Vero Moda",
+    subtitle: "Fashion Retail — India",
+    url: "https://www.veromoda.in/",
+    tags: ["Collection Filters", "Accessibility", "Performance"],
+    color: "bg-cyan",
+    emoji: "👗",
+    description: "Modern womenswear storefront with refined UI, advanced filters, and fast checkout.",
     num: "02",
-  },
-  {
-    title: "ONLY India",
-    subtitle: "Fashion E-commerce",
-    url: "https://www.onlyindia.com/",
-    tags: ["Shopify Plus", "High-Traffic", "Conversion UX"],
-    color: "bg-yellow",
-    emoji: "🛒",
-    description: "High-traffic fashion storefront for the Indian market with optimized collection pages.",
-    num: "03",
-  },
-  {
-    title: "Union Home Furniture",
-    subtitle: "Sustainable Furniture — USA",
-    url: "https://unionhomefurniture.com/",
-    tags: ["B2B Trade", "Shopify Plus", "Sustainability"],
-    color: "bg-lime",
-    emoji: "🛋️",
-    description: "Sustainably crafted, organically inspired furniture brand with a dedicated B2B trade program and multi-showroom presence across the USA.",
-    num: "04",
   },
   {
     title: "Taruni",
@@ -53,47 +45,27 @@ const projects = [
     color: "bg-yellow",
     emoji: "🥻",
     description: "Traditional & ethnic dresses for women and kids across India — clean storefront with schema SEO and a smooth cart experience.",
-    num: "05",
+    num: "03",
   },
   {
-    title: "Swiggy Store",
-    subtitle: "Fleet & Merchandise",
-    url: "https://de-merch-store-swiggy.myshopify.com/",
-    tags: ["B2B", "Custom Integrations", "Fleet Ordering"],
+    title: "ONLY India",
+    subtitle: "Fashion E-commerce",
+    url: "https://www.onlyindia.com/",
+    tags: ["Shopify Plus", "High-Traffic", "Conversion UX"],
+    color: "bg-yellow",
+    emoji: "🛒",
+    description: "High-traffic fashion storefront for the Indian market with optimized collection pages.",
+    num: "04",
+  },
+  {
+    title: "Paragon Footwear",
+    subtitle: "Footwear Retail — India",
+    url: "https://paragonfootwear.com/",
+    tags: ["Custom Theme", "Performance", "Mobile-First"],
     color: "bg-coral",
-    emoji: "🍕",
-    description: "Fleet ordering and merchandise store with streamlined ordering and custom integrations.",
-    num: "06",
-  },
-  {
-    title: "Jeune Premier",
-    subtitle: "Premium Brand — Belgium",
-    url: "https://www.jeunepremier.com/",
-    tags: ["Shopify Plus", "Premium UI", "Liquid"],
-    color: "bg-violet",
-    emoji: "🎒",
-    description: "Premium school bags & backpacks store combining first-class design with high quality.",
-    num: "07",
-  },
-  {
-    title: "Vero Moda",
-    subtitle: "Fashion Retail — India",
-    url: "https://www.veromoda.in/",
-    tags: ["Collection Filters", "Accessibility", "Performance"],
-    color: "bg-cyan",
-    emoji: "👗",
-    description: "Modern womenswear storefront with refined UI, advanced filters, and fast checkout.",
-    num: "08",
-  },
-  {
-    title: "David Gotlib",
-    subtitle: "Luxury Cufflinks — Belgium",
-    url: "https://www.davidgotlib.com/",
-    tags: ["Custom Theme", "Luxury E-com", "Performance"],
-    color: "bg-pink",
-    emoji: "💎",
-    description: "Premium Belgian cufflinks store with elegant design and performance optimization.",
-    num: "09",
+    emoji: "👟",
+    description: "One of India's largest footwear brands — Shopify storefront with lazy-loading optimisations, predictive search, and a fast mobile-first experience.",
+    num: "05",
   },
   {
     title: "Selected India",
@@ -103,7 +75,59 @@ const projects = [
     color: "bg-violet",
     emoji: "🧥",
     description: "Curated fashion storefront for the Indian market with a clean, modern shopping experience.",
+    num: "06",
+  },
+  {
+    title: "Swiggy Store",
+    subtitle: "Fleet & Merchandise",
+    url: "https://de-merch-store-swiggy.myshopify.com/",
+    tags: ["B2B", "Custom Integrations", "Fleet Ordering"],
+    color: "bg-coral",
+    emoji: "🍕",
+    description: "Fleet ordering and merchandise store with streamlined ordering and custom integrations.",
+    num: "07",
+  },
+  {
+    title: "Union Home Furniture",
+    subtitle: "Sustainable Furniture — USA",
+    url: "https://unionhomefurniture.com/",
+    tags: ["B2B Trade", "Shopify Plus", "Sustainability"],
+    color: "bg-lime",
+    emoji: "🛋️",
+    description: "Sustainably crafted, organically inspired furniture brand with a dedicated B2B trade program and multi-showroom presence across the USA.",
+    num: "08",
+  },
+  {
+    title: "Jeune Premier",
+    subtitle: "Premium Brand — Belgium",
+    url: "https://www.jeunepremier.com/",
+    tags: ["Shopify Plus", "Premium UI", "Liquid"],
+    color: "bg-violet",
+    emoji: "🎒",
+    description: "Premium school bags & backpacks store combining first-class design with high quality.",
+    num: "09",
+  },
+  {
+    title: "David Gotlib",
+    subtitle: "Luxury Cufflinks — Belgium",
+    url: "https://www.davidgotlib.com/",
+    tags: ["Custom Theme", "Luxury E-com", "Performance"],
+    color: "bg-pink",
+    emoji: "💎",
+    description: "Premium Belgian cufflinks store with elegant design and performance optimization.",
     num: "10",
+  },
+  {
+    title: "Portfolio Tracker",
+    subtitle: "Personal Project — Portfolio Analytics",
+    url: "https://portfolio-tracker-eight-iota.vercel.app/",
+    repoUrl: "https://github.com/ankit55555/portfolio-tracker",
+    tags: ["Personal Project", "React", "Performance Tracking"],
+    color: "bg-cyan",
+    emoji: "📈",
+    description:
+      "A personal portfolio tracking app to monitor holdings, performance, and allocation with a clean, fast dashboard experience.",
+    num: "11",
   },
 ];
 
@@ -144,13 +168,7 @@ export default function Work() {
               transition={{ delay: 0.1 * i, type: "spring", stiffness: 150, damping: 20 }}
             >
               <TiltCard>
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block brutal-card overflow-hidden group"
-                  data-hover
-                >
+                <article className="block brutal-card overflow-hidden group">
                   {/* Color header */}
                   <div className={`${project.color}/20 px-6 py-4 flex items-center justify-between border-b-2 border-[#1a1a1a]`}>
                     <span className="text-4xl">{project.emoji}</span>
@@ -160,17 +178,27 @@ export default function Work() {
                   <div className="p-6">
                     <div className="flex items-start justify-between mb-2">
                       <div>
-                        <h3 className="text-xl font-bold text-text group-hover:text-gradient-lime transition-all">
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xl font-bold text-text group-hover:text-gradient-lime transition-all"
+                        >
                           {project.title}
-                        </h3>
+                        </a>
                         <p className="text-sm text-text-muted">{project.subtitle}</p>
                       </div>
-                      <motion.span
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="text-xl mt-1"
-                        whileHover={{ x: 4, y: -4 }}
+                        aria-label={`Open ${project.title}`}
                       >
-                        ↗
-                      </motion.span>
+                        <motion.span whileHover={{ x: 4, y: -4 }} className="inline-block">
+                          ↗
+                        </motion.span>
+                      </a>
                     </div>
 
                     <p className="text-sm text-text-muted leading-relaxed mt-3 mb-4">
@@ -187,8 +215,29 @@ export default function Work() {
                         </span>
                       ))}
                     </div>
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-lime/20 text-[#1a1a1a] border border-lime"
+                      >
+                        Live Demo
+                      </a>
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-violet/20 text-violet border border-violet/40"
+                        >
+                          GitHub Repo
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </a>
+                </article>
               </TiltCard>
             </motion.div>
           ))}

@@ -12,6 +12,8 @@ const links = [
   { label: "Say Hi", href: "#contact" },
 ];
 
+const RESUME_URL = "https://drive.google.com/file/d/1q9N3qYrxZyAMsMyDJoCfKkoynBUP9SNa/view?usp=sharing";
+
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -68,6 +70,15 @@ export default function Navigation() {
                 {link.label}
               </a>
             ))}
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-hover
+              className="px-3 py-1.5 rounded-full text-sm font-medium text-[#1a1a1a] hover:bg-cyan/20 transition-colors"
+            >
+              Resume
+            </a>
           </div>
 
           <span className="hidden lg:block px-3 py-1 text-xs font-mono text-text-muted">
@@ -107,6 +118,19 @@ export default function Navigation() {
                 {link.label}
               </motion.a>
             ))}
+            <motion.a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: links.length * 0.08, type: "spring", stiffness: 200 }}
+              onClick={() => setMobileOpen(false)}
+              className="text-4xl font-bold text-text hover:text-cyan transition-colors"
+              data-hover
+            >
+              Resume
+            </motion.a>
             <MagneticButton
               as="a"
               href="#contact"
