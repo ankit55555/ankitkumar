@@ -70,7 +70,7 @@ const projects: Project[] = [
   {
     title: "Selected India",
     subtitle: "Curated Fashion — India",
-    url: "https://selectedindia.in/",
+    url: "https://www.selectedhomme.in/",
     tags: ["Custom Theme", "Shopify", "Fashion"],
     color: "bg-violet",
     emoji: "🧥",
