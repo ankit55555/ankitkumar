@@ -13,7 +13,7 @@ const bentoItems = (yearsExperience: string) => [
     size: "col-span-1",
   },
   {
-    title: "20+ Projects",
+    title: "30+ Projects",
     subtitle: "eCommerce stores shipped across India, Europe & worldwide",
     emoji: "🚀",
     color: "bg-coral/15",
@@ -111,7 +111,7 @@ export default function About() {
             <span className="inline-block animate-float-slow">☕</span>
           </h2>
           <p className="text-lg text-text-muted mt-6 max-w-2xl leading-relaxed">
-            For the past {yearsExperience} years, I&apos;ve shipped <span className="font-bold text-text">20+ eCommerce stores</span> for
+            For the past {yearsExperience} years, I&apos;ve shipped <span className="font-bold text-text">30+ eCommerce stores</span> for
             clients across <span className="font-bold text-text">India, Europe, and beyond</span> — from taking offline businesses fully
             online to scaling Shopify Plus brands globally. I obsess over pixels, page speed, and conversion rates.
           </p>
