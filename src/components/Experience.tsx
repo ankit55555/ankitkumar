@@ -27,7 +27,7 @@ const experiences = [
     emoji: "💼",
     color: "bg-violet",
     points: [
-      "Delivered 20+ Shopify Plus projects for global brands across India, Europe & worldwide — from offline to fully online",
+      "Delivered 30+ Shopify Plus projects for global brands across India, Europe & worldwide — from offline to fully online",
       "Built pixel-perfect, conversion-optimised storefronts for brands like Jack & Jones, Vero Moda, ONLY India & more",
       "Engineered complex third-party integrations: payment gateways, ERPs, CRMs & custom Shopify app extensions",
       "Championed Core Web Vitals & SEO — structured data, schema markup & LCP optimisation across all client stores",

@@ -20,7 +20,7 @@ const experienceYears = getExperienceYearsLabel();
 export const metadata: Metadata = {
   title: "Ankit Chaudhary — Full Stack Developer & Shopify Plus Expert",
   description:
-    `Full Stack Developer with ${experienceYears} years & 20+ eCommerce projects across India, Europe & worldwide. I take businesses from offline to fully online — Shopify Plus, React, Next.js.`,
+    `Full Stack Developer with ${experienceYears} years & 30+ eCommerce projects across India, Europe & worldwide. I take businesses from offline to fully online — Shopify Plus, React, Next.js.`,
   keywords: [
     "Full Stack Developer",
     "Shopify Plus",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Ankit Chaudhary — Full Stack Developer & Shopify Plus Expert",
-    description: "20+ eCommerce projects across India, Europe & worldwide. Offline → fully online.",
+    description: "30+ eCommerce projects across India, Europe & worldwide. Offline → fully online.",
     type: "website",
   },
 };

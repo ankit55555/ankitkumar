@@ -221,7 +221,7 @@ export default function Hero() {
           className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:gap-10"
         >
           {[
-            { value: "20+", label: "Projects Shipped" },
+            { value: "30+", label: "Projects Shipped" },
             { value: yearsExperience, label: "Years Experience" },
             { value: "🌍", label: "India · Europe · Global" },
           ].map((stat, i) => (
