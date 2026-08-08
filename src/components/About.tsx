@@ -56,7 +56,7 @@ const bentoItems = (yearsExperience: string) => [
   },
 ];
 
-function BentoCard({ item, index, isInView }: { item: typeof bentoItems[0]; index: number; isInView: boolean }) {
+function BentoCard({ item, index, isInView }: { item: ReturnType<typeof bentoItems>[number]; index: number; isInView: boolean }) {
   const [wiggle, setWiggle] = useState(false);
 
   return (
