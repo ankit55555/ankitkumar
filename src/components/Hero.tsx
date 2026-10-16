@@ -6,12 +6,12 @@ import MagneticButton from "./MagneticButton";
 import { getExperienceYearsLabel } from "@/lib/experience";
 
 const roles = [
-  "Full Stack Developer",
-  "Shopify Plus Expert",
-  "Offline → Online Builder",
-  "eCommerce Architect",
-  "React & Next.js Dev",
-  "UI Perfectionist",
+  "Shopify Plus Developer",
+  "Solutions Architect",
+  "eCommerce Technical Advisor",
+  "Multi-store Architect",
+  "Performance Auditor",
+  "AI-Assisted Engineer",
 ];
 
 const RESUME_URL = "https://drive.google.com/file/d/1q9N3qYrxZyAMsMyDJoCfKkoynBUP9SNa/view?usp=sharing";
@@ -148,9 +148,9 @@ export default function Hero() {
           transition={{ delay: 1 }}
           className="text-lg sm:text-xl text-text-muted max-w-2xl mx-auto mb-6 leading-relaxed"
         >
-          I take businesses from <span className="font-bold text-text">offline → fully online</span> —
-          custom Shopify stores, full-stack web apps, and everything in between.
-          Fast. Beautiful. <span className="font-bold text-text">Revenue-ready.</span>
+          I build and architect <span className="font-bold text-text">Shopify Plus stores</span> for global brands —
+          and help teams make the right technical calls: audits, roadmaps, performance.
+          Fast. Scalable. <span className="font-bold text-text">Revenue-ready.</span>
         </motion.p>
 
         {/* Capability pills */}
@@ -162,10 +162,10 @@ export default function Hero() {
         >
           {[
             { label: "Shopify Plus", color: "bg-lime/20 text-[#1a1a1a] border-lime" },
-            { label: "Full Stack", color: "bg-violet/20 text-violet border-violet/40" },
-            { label: "React & Next.js", color: "bg-cyan/20 text-[#1a1a1a] border-cyan/40" },
-            { label: "Offline → Online", color: "bg-coral/20 text-[#1a1a1a] border-coral/40" },
-            { label: "eCommerce", color: "bg-pink/20 text-[#1a1a1a] border-pink/40" },
+            { label: "Solutions Architect", color: "bg-violet/20 text-violet border-violet/40" },
+            { label: "Shopify Functions", color: "bg-cyan/20 text-[#1a1a1a] border-cyan/40" },
+            { label: "Store Audits", color: "bg-coral/20 text-[#1a1a1a] border-coral/40" },
+            { label: "AI-Assisted Dev", color: "bg-pink/20 text-[#1a1a1a] border-pink/40" },
           ].map((pill, i) => (
             <motion.span
               key={pill.label}

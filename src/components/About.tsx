@@ -34,9 +34,9 @@ const bentoItems = (yearsExperience: string) => [
     size: "col-span-1",
   },
   {
-    title: "Full Stack",
-    subtitle: "Offline → fully online. React, Next.js, Node & more",
-    emoji: "⚛️",
+    title: "Solutions Architect",
+    subtitle: "Store audits, multi-store architecture & technical roadmaps",
+    emoji: "🧭",
     color: "bg-cyan/15",
     size: "col-span-1",
   },
@@ -111,9 +111,10 @@ export default function About() {
             <span className="inline-block animate-float-slow">☕</span>
           </h2>
           <p className="text-lg text-text-muted mt-6 max-w-2xl leading-relaxed">
-            For the past {yearsExperience} years, I&apos;ve shipped <span className="font-bold text-text">30+ eCommerce stores</span> for
-            clients across <span className="font-bold text-text">India, Europe, and beyond</span> — from taking offline businesses fully
-            online to scaling Shopify Plus brands globally. I obsess over pixels, page speed, and conversion rates.
+            For the past {yearsExperience} years, I&apos;ve shipped <span className="font-bold text-text">30+ eCommerce builds</span> for
+            brands across <span className="font-bold text-text">India, Europe, and beyond</span> — including Bestseller (Jack &amp; Jones,
+            Vero Moda, ONLY) and Jeune Premier. Today I pair hands-on Shopify Plus development with an advisory lens: auditing stores,
+            surfacing technical debt, and turning business goals into prioritised roadmaps.
           </p>
         </motion.div>
 
