@@ -18,22 +18,22 @@ const jetbrainsMono = JetBrains_Mono({
 const experienceYears = getExperienceYearsLabel();
 
 export const metadata: Metadata = {
-  title: "Ankit Chaudhary — Full Stack Developer & Shopify Plus Expert",
+  title: "Ankit Chaudhary — Senior Shopify Plus Developer & Solutions Architect",
   description:
-    `Full Stack Developer with ${experienceYears} years & 30+ eCommerce projects across India, Europe & worldwide. I take businesses from offline to fully online — Shopify Plus, React, Next.js.`,
+    `Shopify Plus Developer & Solutions Architect with ${experienceYears} years & 30+ eCommerce builds for brands like Jack & Jones, Vero Moda, ONLY and Jeune Premier. Store audits, multi-store architecture, performance & technical advisory.`,
   keywords: [
-    "Full Stack Developer",
-    "Shopify Plus",
-    "eCommerce",
-    "React",
-    "Next.js",
-    "Offline to Online",
+    "Shopify Plus Developer",
+    "Shopify Solutions Architect",
+    "Shopify Functions",
+    "eCommerce Technical Advisor",
+    "Multi-store Architecture",
+    "Core Web Vitals",
     "India",
     "Europe",
   ],
   openGraph: {
-    title: "Ankit Chaudhary — Full Stack Developer & Shopify Plus Expert",
-    description: "30+ eCommerce projects across India, Europe & worldwide. Offline → fully online.",
+    title: "Ankit Chaudhary — Senior Shopify Plus Developer & Solutions Architect",
+    description: "30+ eCommerce builds for global & Indian brands. Shopify Plus, multi-store architecture, audits & technical advisory.",
     type: "website",
   },
 };

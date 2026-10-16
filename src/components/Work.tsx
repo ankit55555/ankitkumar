@@ -21,10 +21,10 @@ const projects: Project[] = [
     title: "Jack & Jones",
     subtitle: "Fashion Retail — India",
     url: "https://jackjones.in/",
-    tags: ["Custom Theme", "Performance", "SEO"],
+    tags: ["Shopify Plus", "Multi-store", "Performance"],
     color: "bg-lime",
     emoji: "👔",
-    description: "High-street fashion storefront with custom theme, performance tuning, and conversion-focused UX.",
+    description: "Official India storefront for Bestseller's menswear brand — and the shared Shopify Plus codebase now powering 4 Bestseller storefronts.",
     num: "01",
   },
   {
@@ -50,7 +50,7 @@ const projects: Project[] = [
   {
     title: "ONLY India",
     subtitle: "Fashion E-commerce",
-    url: "https://www.onlyindia.com/",
+    url: "https://www.only.in/",
     tags: ["Shopify Plus", "High-Traffic", "Conversion UX"],
     color: "bg-yellow",
     emoji: "🛒",
