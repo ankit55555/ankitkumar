@@ -3,27 +3,57 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 
-const experiences = [
+type ExperienceItem = {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  emoji: string;
+  color: string;
+  points: string[];
+  current?: boolean;
+  promoted?: boolean;
+};
+
+const experiences: ExperienceItem[] = [
   {
-    role: "Senior Web Developer · Solutions Architect",
+    role: "Lead Developer · Solutions Architect",
     company: "Tenovia",
-    period: "Sep 2025 — Present",
+    period: "Oct 2026 — Present",
+    location: "Bengaluru · Remote",
     emoji: "🚀",
     color: "bg-lime",
     points: [
-      "Solutions Architect across Shopify Plus accounts (Jack & Jones India, Vero Moda India, Taruni) — scoping projects, owning technical roadmaps & advising stakeholders",
-      "Architected a shared Shopify Plus codebase now powering 4 Bestseller storefronts, cutting setup time for sister sites",
-      "Benchmarked Jack & Jones India PageSpeed against Levi's & Pepe Jeans; identified and prioritised performance bottlenecks",
-      "Designed a Shopify Functions enforcement layer restricting app-exclusive coupons to app users; audited discount configurations",
-      "Assessed multi-store architecture for a potential US expansion; set up international stores with multi-currency & payment gateways",
-      "Own GitHub repos, code reviews & deployments; use Cursor & Claude to plan architecture, scaffold code and speed up reviews",
+      "Lead developer & Solutions Architect across Tenovia's Shopify Plus accounts — Jack & Jones India, Vero Moda India & Taruni. Own technical roadmaps, scoping and delivery",
+      "Architected a shared Shopify Plus codebase now powering 4 Bestseller India storefronts, cutting setup time for each new sister store",
+      "Designed a Shopify Functions enforcement layer restricting app-only coupons to app users; audited discount setups across stores",
+      "Benchmarked Jack & Jones India PageSpeed against Levi's & Pepe Jeans, then ranked the performance fixes into a roadmap",
+      "Assessed multi-store architecture for a possible US expansion; set up international stores with multi-currency & payment gateways",
+      "Turn client requirements into technical plans, estimates & sprint tasks; coordinate designers, QA & developers through launch",
+      "Own GitHub repos, code reviews & deployments; use Cursor & Claude to speed up architecture planning, scaffolding and reviews",
     ],
     current: true,
+    promoted: true,
   },
   {
-    role: "Frontend Developer",
+    role: "Senior Frontend Engineer · Solutions Architect",
+    company: "Tenovia",
+    period: "Sep 2025 — Oct 2026",
+    location: "Bengaluru · Remote",
+    emoji: "🧭",
+    color: "bg-yellow",
+    points: [
+      "Led Shopify Plus projects for D2C & B2B brands — technical planning, solution architecture, team coordination & end-to-end delivery",
+      "Built an employee-exclusive sales microsite for Bestseller with employee login & access control, so only verified staff could view and buy exclusive offers",
+      "Technical advisory on a Swiggy integration: evaluated a custom app vs a lightweight Matrixify post-export transform for PII masking, and advised on deterministic vs reversible encryption",
+      "Root-caused a multi-client shipping failure (no rates returned) to shipping-profile coverage gaps and rate-tier conditions",
+    ],
+  },
+  {
+    role: "Frontend Developer · Shopify Plus",
     company: "dear digital",
-    period: "Jul 2022 — Sep 2025",
+    period: "Jul 2022 — Aug 2025",
+    location: "Ghent, Belgium · Remote",
     emoji: "💼",
     color: "bg-violet",
     points: [
@@ -33,31 +63,30 @@ const experiences = [
       "Improved site speed, mobile responsiveness & Core Web Vitals; applied on-page SEO and tracked results in Search Console",
       "Trained clients on post-launch store management and proactively resolved issues to reduce project risk & delays",
     ],
-    current: false,
   },
   {
-    role: "Web Dev Intern → Full-Time",
+    role: "Web Developer Intern",
     company: "dear digital",
-    period: "Dec 2021 — Jun 2022",
+    period: "Jan 2022 — May 2022",
+    location: "Remote",
     emoji: "🌱",
     color: "bg-cyan",
     points: [
       "Ramped up on Shopify Liquid, theme architecture & eCommerce fundamentals in under 3 months",
-      "Contributed production-ready code from day one — fast-tracked to full-time for performance 🎉",
+      "Shipped production code during the internship and was hired full-time after graduating",
     ],
-    current: false,
   },
   {
     role: "Python & ML Intern",
     company: "Grroom",
     period: "Jul 2021 — Oct 2021",
+    location: "Mumbai",
     emoji: "🤖",
     color: "bg-coral",
     points: [
       "Built web scrapers & data pipelines to feed ML model training for product recommendation research",
       "Strengthened core CS fundamentals — Python, data analysis, and automation scripting",
     ],
-    current: false,
   },
 ];
 
@@ -88,11 +117,12 @@ function TimelineCard({
   index,
   isInView,
 }: {
-  exp: (typeof experiences)[0];
+  exp: ExperienceItem;
   index: number;
   isInView: boolean;
 }) {
-  const [expanded, setExpanded] = useState(exp.current);
+  // The two Tenovia roles are open by default — recruiters shouldn't have to click to see recent work
+  const [expanded, setExpanded] = useState(index < 2);
 
   return (
     <motion.div
@@ -113,9 +143,15 @@ function TimelineCard({
                 NOW
               </span>
             )}
+            {exp.promoted && (
+              <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-yellow/30 text-[#1a1a1a] border-2 border-[#1a1a1a]">
+                PROMOTED ↑
+              </span>
+            )}
           </div>
           <p className="text-sm text-text-muted mt-0.5">
-            {exp.company} · <span className="font-mono text-xs">{exp.period}</span>
+            <span className="font-semibold text-text">{exp.company}</span> · {exp.location} ·{" "}
+            <span className="font-mono text-xs">{exp.period}</span>
           </p>
 
           <motion.div
@@ -134,7 +170,10 @@ function TimelineCard({
             </ul>
           </motion.div>
 
-          <button className="text-xs font-mono text-text-muted mt-2 hover:text-text transition-colors">
+          <button
+            className="text-xs font-mono text-text-muted mt-2 hover:text-text transition-colors"
+            aria-expanded={expanded}
+          >
             {expanded ? "collapse ↑" : "expand ↓"}
           </button>
         </div>

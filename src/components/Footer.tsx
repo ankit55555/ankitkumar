@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from "@/lib/site";
 
 function GithubIcon({ size = 18 }: { size?: number }) {
   return (
@@ -28,9 +29,9 @@ function LinkedinIcon({ size = 18 }: { size?: number }) {
 }
 
 const socials = [
-  { icon: GithubIcon, href: "https://github.com/ankit55555", label: "GitHub" },
-  { icon: LinkedinIcon, href: "https://www.linkedin.com/in/ankit-chaudhary-b51012186/", label: "LinkedIn" },
-  { icon: WhatsappIcon, href: "https://wa.me/918805037422", label: "WhatsApp" },
+  { icon: GithubIcon, href: GITHUB_URL, label: "GitHub" },
+  { icon: LinkedinIcon, href: LINKEDIN_URL, label: "LinkedIn" },
+  { icon: WhatsappIcon, href: WHATSAPP_URL, label: "WhatsApp" },
 ];
 
 const footerEmojis = ["🚀", "⚡", "🛍️", "💻", "🎨", "☕"];
@@ -60,7 +61,7 @@ export default function Footer() {
           <p className="text-sm text-text-muted">
             Built with{" "}
             <span
-              className="font-bold text-text cursor-none"
+              className="font-bold text-text cursor-pointer"
               onClick={handleClick}
               data-hover
             >

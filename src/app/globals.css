@@ -34,14 +34,6 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
-* {
-  cursor: none;
-}
-
-a, button, [role="button"] {
-  cursor: none;
-}
-
 body {
   background: var(--bg);
   color: var(--text);
