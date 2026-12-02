@@ -3,18 +3,16 @@
 import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import MagneticButton from "./MagneticButton";
-import { getExperienceYearsLabel } from "@/lib/experience";
+import { RESUME_URL } from "@/lib/site";
 
 const roles = [
-  "Shopify Plus Developer",
+  "Lead Shopify Plus Developer",
   "Solutions Architect",
   "eCommerce Technical Advisor",
   "Multi-store Architect",
   "Performance Auditor",
   "AI-Assisted Engineer",
 ];
-
-const RESUME_URL = "https://drive.google.com/file/d/1q9N3qYrxZyAMsMyDJoCfKkoynBUP9SNa/view?usp=sharing";
 
 const floatingEmojis = [
   { emoji: "🛒", x: "8%", y: "20%", delay: 0, size: "text-3xl" },
@@ -43,8 +41,10 @@ function useTypewriter(words: string[], speed = 80, deleteSpeed = 40, pause = 22
     if (!deleting && text === w) {
       t = setTimeout(() => setDeleting(true), pause);
     } else if (deleting && text === "") {
-      setDeleting(false);
-      setWordIdx((i) => (i + 1) % words.length);
+      t = setTimeout(() => {
+        setDeleting(false);
+        setWordIdx((i) => (i + 1) % words.length);
+      }, deleteSpeed);
     } else {
       t = setTimeout(tick, deleting ? deleteSpeed : speed);
     }
@@ -54,24 +54,16 @@ function useTypewriter(words: string[], speed = 80, deleteSpeed = 40, pause = 22
   return text;
 }
 
-export default function Hero() {
+export default function Hero({ yearsExperience }: { yearsExperience: string }) {
   const typed = useTypewriter(roles);
-  const [mounted, setMounted] = useState(false);
-  const [yearsExperience, setYearsExperience] = useState("0.0+");
-
-  useEffect(() => setMounted(true), []);
-
-  useEffect(() => {
-    setYearsExperience(getExperienceYearsLabel());
-  }, []);
 
   return (
     <section id="top" className="relative min-h-screen flex items-center justify-center overflow-hidden dot-pattern">
-      {/* Floating emojis */}
-      {mounted &&
-        floatingEmojis.map((item, i) => (
+      {/* Floating emojis (decorative; static positions so no mount guard is needed) */}
+      {floatingEmojis.map((item, i) => (
           <motion.div
             key={i}
+            aria-hidden
             className={`absolute ${item.size} select-none pointer-events-none`}
             style={{ left: item.x, top: item.y }}
             initial={{ opacity: 0, scale: 0 }}
@@ -108,10 +100,11 @@ export default function Hero() {
         </motion.div>
 
         {/* Main heading */}
+        {/* Heading + description are visible on first paint (no opacity:0) so LCP isn't delayed */}
         <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[0.95]">
             <span className="inline-block">Hey</span>{" "}
@@ -143,9 +136,9 @@ export default function Hero() {
 
         {/* Description */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.5 }}
           className="text-lg sm:text-xl text-text-muted max-w-2xl mx-auto mb-6 leading-relaxed"
         >
           I build and architect <span className="font-bold text-text">Shopify Plus stores</span> for global brands —

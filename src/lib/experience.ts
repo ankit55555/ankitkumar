@@ -11,6 +11,7 @@ export function getExperienceYearsValue(now = new Date()): number {
   return validMonths / 12;
 }
 
+/** Whole years, e.g. "4+". Computed on the server so crawlers and link previews see the real value. */
 export function getExperienceYearsLabel(now = new Date()): string {
-  return `${getExperienceYearsValue(now).toFixed(1)}+`;
+  return `${Math.floor(getExperienceYearsValue(now))}+`;
 }

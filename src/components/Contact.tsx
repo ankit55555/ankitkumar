@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import MagneticButton from "./MagneticButton";
-import { getExperienceYearsLabel } from "@/lib/experience";
+import { EMAIL, WHATSAPP_URL } from "@/lib/site";
 
-function ConfettiPop() {
-  const particles = Array.from({ length: 20 }, (_, i) => ({
+function makeParticles() {
+  return Array.from({ length: 20 }, (_, i) => ({
     id: i,
     x: (Math.random() - 0.5) * 300,
     y: -(Math.random() * 200 + 50),
@@ -16,6 +16,11 @@ function ConfettiPop() {
     ],
     size: Math.random() * 8 + 4,
   }));
+}
+
+function ConfettiPop() {
+  // Lazy initializer: random values are generated once per mount, not on every render
+  const [particles] = useState(makeParticles);
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -38,19 +43,19 @@ function ConfettiPop() {
   );
 }
 
-export default function Contact() {
+export default function Contact({ yearsExperience }: { yearsExperience: string }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [confetti, setConfetti] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [yearsExperience, setYearsExperience] = useState("0.0+");
 
-  useEffect(() => {
-    setYearsExperience(getExperienceYearsLabel());
-  }, []);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText("ankitchaudhary272001@gmail.com");
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+      return;
+    }
     setCopied(true);
     setConfetti(true);
     setTimeout(() => {
@@ -88,8 +93,8 @@ export default function Contact() {
           </h2>
 
           <p className="text-lg text-text-muted mt-6 max-w-xl mx-auto leading-relaxed">
-            Got a project in mind? Want to hire a Shopify nerd?
-            Or just want to say hi? I&apos;m all ears.
+            Planning a Shopify Plus build, a multi-store rollout, or need a second opinion on your store&apos;s
+            architecture or performance? Let&apos;s talk.
           </p>
         </motion.div>
 
@@ -101,7 +106,7 @@ export default function Contact() {
         >
           <MagneticButton
             as="a"
-            href="mailto:ankitchaudhary272001@gmail.com"
+            href={`mailto:${EMAIL}`}
             className="brutal-card px-8 py-4 font-bold text-[#1a1a1a] bg-lime rounded-xl text-lg"
             strength={0.2}
           >
@@ -119,7 +124,7 @@ export default function Contact() {
 
           <MagneticButton
             as="a"
-            href="https://wa.me/918805037422"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="brutal-card px-8 py-4 font-bold text-[#1a1a1a] bg-[#25D366] rounded-xl text-lg"
@@ -137,7 +142,7 @@ export default function Contact() {
         >
           {[
             { label: "Mumbai, India", emoji: "📍", sub: "Open to Remote" },
-            { label: `${yearsExperience} Years`, emoji: "⏰", sub: "Building things" },
+            { label: `${yearsExperience} Years`, emoji: "⏰", sub: "Shopify & eCommerce" },
             { label: "IST Zone", emoji: "🌏", sub: "UTC +5:30" },
           ].map((item) => (
             <div key={item.label} className="text-center">

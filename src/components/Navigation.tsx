@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "./MagneticButton";
+import { RESUME_URL } from "@/lib/site";
 
 const links = [
   { label: "About", href: "#about" },
@@ -11,8 +12,6 @@ const links = [
   { label: "Skills", href: "#skills" },
   { label: "Say Hi", href: "#contact" },
 ];
-
-const RESUME_URL = "https://drive.google.com/file/d/1q9N3qYrxZyAMsMyDJoCfKkoynBUP9SNa/view?usp=sharing";
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);

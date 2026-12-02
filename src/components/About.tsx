@@ -1,13 +1,12 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { getExperienceYearsLabel } from "@/lib/experience";
+import { useRef, useState } from "react";
 
 const bentoItems = (yearsExperience: string) => [
   {
     title: `${yearsExperience} yrs`,
-    subtitle: "of building cool stuff",
+    subtitle: "building on Shopify — agency to lead engineer",
     emoji: "⏳",
     color: "bg-lime/15",
     size: "col-span-1",
@@ -28,7 +27,7 @@ const bentoItems = (yearsExperience: string) => [
   },
   {
     title: "Shopify Plus",
-    subtitle: "My happy place — themes, checkout, functions, the works",
+    subtitle: "OS 2.0 themes, Functions, Checkout UI Extensions, Markets & custom apps",
     emoji: "🛍️",
     color: "bg-violet/15",
     size: "col-span-1",
@@ -41,15 +40,15 @@ const bentoItems = (yearsExperience: string) => [
     size: "col-span-1",
   },
   {
-    title: "Performance Nerd",
-    subtitle: "I optimize until Lighthouse cries happy tears",
+    title: "Performance",
+    subtitle: "Core Web Vitals audits, competitor benchmarks & prioritised fixes",
     emoji: "🏎️",
     color: "bg-pink/15",
     size: "col-span-1",
   },
   {
-    title: "SEO Whisperer",
-    subtitle: "Structured data, Core Web Vitals, ranking magic",
+    title: "Technical SEO",
+    subtitle: "Structured data, crawlability & Search Console tracking",
     emoji: "📈",
     color: "bg-lime/15",
     size: "col-span-2 sm:col-span-1",
@@ -85,14 +84,9 @@ function BentoCard({ item, index, isInView }: { item: ReturnType<typeof bentoIte
   );
 }
 
-export default function About() {
+export default function About({ yearsExperience }: { yearsExperience: string }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const [yearsExperience, setYearsExperience] = useState("0.0+");
-
-  useEffect(() => {
-    setYearsExperience(getExperienceYearsLabel());
-  }, []);
 
   return (
     <section id="about" className="relative py-24 sm:py-32 px-6" ref={ref}>
@@ -105,16 +99,17 @@ export default function About() {
         >
           <span className="sticker bg-violet/20 text-violet mb-4 inline-block">About Me</span>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mt-4">
-            I turn coffee into
+            I turn business goals into
             <br />
-            <span className="text-gradient-coral">Shopify stores</span>{" "}
-            <span className="inline-block animate-float-slow">☕</span>
+            <span className="text-gradient-coral">Shopify Plus stores</span>{" "}
+            <span className="inline-block animate-float-slow">🛍️</span>
           </h2>
           <p className="text-lg text-text-muted mt-6 max-w-2xl leading-relaxed">
-            For the past {yearsExperience} years, I&apos;ve shipped <span className="font-bold text-text">30+ eCommerce builds</span> for
-            brands across <span className="font-bold text-text">India, Europe, and beyond</span> — including Bestseller (Jack &amp; Jones,
-            Vero Moda, ONLY) and Jeune Premier. Today I pair hands-on Shopify Plus development with an advisory lens: auditing stores,
-            surfacing technical debt, and turning business goals into prioritised roadmaps.
+            Over {yearsExperience} years I&apos;ve shipped <span className="font-bold text-text">30+ eCommerce builds</span> for
+            brands across <span className="font-bold text-text">India, Europe and the US</span> — first at a Belgian agency
+            (Jeune Premier, David Gotlib), now as <span className="font-bold text-text">Lead Developer at Tenovia</span> for
+            Bestseller India (Jack &amp; Jones, Vero Moda, ONLY) and Taruni. I pair hands-on Shopify Plus development with an
+            advisory lens: auditing stores, surfacing technical debt, and turning business goals into prioritised roadmaps.
           </p>
         </motion.div>
 
